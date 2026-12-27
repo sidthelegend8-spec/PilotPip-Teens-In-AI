@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { clipAddress } from "@/lib/radio/clips";
 
 /** Plays clips one after the other. A blocked or missing clip is skipped: every line is on the screen as text too. */
 export function useSpeaker() {
@@ -22,7 +23,7 @@ export function useSpeaker() {
       setPlaying(clip);
       await new Promise((next) => {
         player.onended = player.onerror = next; // after stop() neither comes, and this turn just ends here
-        player.src = clip;
+        player.src = clipAddress(clip);
         player.play().catch(next);
       });
       if (turn.current !== mine) return;

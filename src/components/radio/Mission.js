@@ -8,6 +8,7 @@ import { Meter } from "@/components/ui/Meter";
 import { logbook } from "@/components/use-logbook";
 import { useRadio } from "@/components/voice/use-radio";
 import { callText, modelText } from "@/lib/radio/check";
+import { keepClips } from "@/lib/radio/clips";
 import { missionStep, startMission, triesLabel } from "@/lib/radio/session";
 import { Marks } from "./Marks";
 import { PhraseBank } from "./PhraseBank";
@@ -30,6 +31,11 @@ export function Mission({ mission, lines, next }) {
   const [misheard, setMisheard] = useState(0);
   const exchange = mission.exchanges[state.index];
   const passed = Boolean(state.result?.passed);
+
+  useEffect(() => {
+    const calls = mission.exchanges.filter((e) => !isSilent(e)).map((e) => callClip(mission, e));
+    keepClips([...Object.keys(lines).map(lineClip), ...calls]);
+  }, [mission, lines]);
 
   // After each step the screen moves to what is new, and so does the keyboard.
   const heading = useRef(null);

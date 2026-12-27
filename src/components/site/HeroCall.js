@@ -1,14 +1,19 @@
 "use client";
 
+import { useEffect } from "react";
 import { Check, Square, Volume2 } from "@/components/icons";
 import { useSpeaker } from "@/components/radio/use-speaker";
 import { Button } from "@/components/ui/Button";
 import { EXAMPLE_CALL } from "@/content/example";
+import { keepClips } from "@/lib/radio/clips";
 
 /** A finished call, to see and hear what this app does before trying it. */
 export function HeroCall() {
   const { tower, pilot, heard, marks } = EXAMPLE_CALL;
   const speaker = useSpeaker();
+  useEffect(() => {
+    keepClips([tower.clip, pilot.clip]);
+  }, [tower.clip, pilot.clip]);
   const line = (clip) => `transition-colors motion-reduce:transition-none ${speaker.playing === clip ? "text-link" : ""}`;
   return (
     <figure className="grid gap-4 rounded-card bg-card p-5 shadow-lift sm:p-6">
