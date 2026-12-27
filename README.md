@@ -4,7 +4,7 @@
 You load the airplane, talk to the tower out loud, and find out what to practice next. An AI on your own device hears what
 you say. It is free, there is no account, and your voice never leaves your device.
 
-**Try it: https://aeropip-cosmo.vercel.app**
+**Try it: https://aeropip-teens.vercel.app**
 
 ![A radio call marked by AeroPip](src/app/opengraph-image.png)
 
